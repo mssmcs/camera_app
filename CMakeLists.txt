@@ -10,13 +10,20 @@ set(PROJECT_VERSION 0.0.1.0)
 set(PROJECT_COMPANY_NAME "My Company")
 set(PROJECT_COMPANY_NAMESPACE "com.mycompany")  # Reverse domain name notation
 
-set(LIBRARIES mssm_graphics_nanovg) # <<<<= Choose the libraries to include
+set(LIBRARIES fmt mssm_graphics_nanovg camera layout) # <<<<= Choose the libraries to include
 
 # -----------  call ProjectInit.cmake before project()  ----------------
 include(${CMAKE_SOURCE_DIR}/../libraries/cmake/ProjectInit.cmake)
 
 add_executable(${PROJECT_NAME}
-  main.cpp
+  main.cpp  
+  camera.cpp
+  camera.h
+  camerachooser.h
+  camerachooser.cpp
+  graphicslayoutcontext.h
+  graphicslayoutcontext.cpp
+
 )
 
 # Optional: keep the produced binary name pretty (independent of Qt target name)
