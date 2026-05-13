@@ -5,6 +5,7 @@
 #include <thread> // for sleep
 #include <vector>
 #include <format>
+#include "print_compat.h"
 
 using namespace mssm;
 
@@ -27,7 +28,7 @@ std::string FourCCToString(uint32_t fourcc)
 bool writeBufferAsPPM(uint32_t frameNum, uint32_t width, uint32_t height, const uint8_t *bufferPtr, size_t bytes)
 {
     char fname[100];
-    sprintf(fname, "frame_%d.ppm",frameNum);
+    snprintf(fname, sizeof(fname), "frame_%d.ppm", frameNum);
 
     FILE *fout = fopen(fname, "wb");
     if (fout == 0)
@@ -281,5 +282,5 @@ void CameraInfo::refresh()
 
 std::string FormatInfo::display() const
 {
-    return std::format("{}x{} {}", width, height, formatName);
+    return std::to_string(width) + "x" + std::to_string(height) + " " + formatName;
 }
